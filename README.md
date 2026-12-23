@@ -2,7 +2,7 @@
 
 > SVG path を時間ノイズで連続変形させ、カーソル近接で形が膨らむ有機的なヒーロー。架空会話 AI **SYNCH** の listening / thinking / speaking という 3 状態に同期して呼吸する blob を組み込んだ実用デモ。
 
-**Live demo**: `./index.html`
+**Live demo**: https://torifo.github.io/animation-blob-morph/
 
 ## 概要
 
