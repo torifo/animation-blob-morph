@@ -134,4 +134,6 @@ root._blob.beat();                  // 外向きへ一発膨張
 
 ## ライセンス
 
+[MIT](LICENSE) © 2026 torifo
+
 ANIMATION DESIGN STUDY の一部として公開（コピペ自由）。
