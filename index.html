@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ブロブモーフィング — Animation Studies</title>
-  <meta name="description" content="SVG path を時間ノイズ + カーソル近接で連続変形させる有機的なヒーロー。架空会話 AI「SYNCH」の listening / thinking / speaking 状態に同期して呼吸する blob で実用例を提示。" />
+  <meta name="description" content="SVG path を時間ノイズと、カーソルや指の近さで連続変形させる有機的なヒーロー。架空会話 AI「SYNCH」の listening / thinking / speaking 状態に同期して呼吸する blob で実用例を提示。" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="canonical" href="https://torifo.github.io/animation-blob-morph/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 24 24'><path fill='%23f4f3ee' d='M-3-3h24v24H-3z'/><path stroke='%230a0a0a' stroke-width='3' stroke-dasharray='3 2' d='M0 1.5h18M0 6.5h18M0 11.5h18M0 16.5h18'/><path fill='%23ff2d55' d='M-1 4h5v5h-5z'/></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ブロブモーフィング — Animation Studies" />
+  <meta property="og:description" content="SVG path を時間ノイズと、カーソルや指の近さで連続変形させる有機的なヒーロー。架空会話 AI「SYNCH」の listening / thinking / speaking 状態に同期して呼吸する blob で実用例を提示。" />
+  <meta property="og:url" content="https://torifo.github.io/animation-blob-morph/" />
+  <meta property="og:image" content="https://torifo.github.io/animation-blob-morph/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ブロブモーフィング — Animation Studies" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,33 +24,41 @@
 </head>
 <body>
 
+<a class="skip" href="#main">本文へ</a>
 <header class="site">
-  <a class="back" href="../">
-    <span class="arrow">←</span>
-    <span>ANIMATION · INDEX</span>
-  </a>
+  <button class="back" type="button" popovertarget="anim-index">
+    <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-dasharray="3 2" d="M0 1.5h18M0 6.5h18M0 11.5h18M0 16.5h18"/><path class="here" d="M-1 4h5v5h-5z"/></svg>
+    <span><span class="wide">ANIMATION · </span>INDEX</span>
+  </button>
   <span class="cell-marker">BLOB MORPH</span>
+  <nav id="anim-index" class="anim-index" popover aria-label="16 の習作">
+    <div class="use" aria-hidden="true"><span></span><span>はじまり</span><span>スクロール</span><span>ホバー</span><span>切り替え</span></div>
+    <div class="row"><b>幾何学</b><ul><li><a href="https://torifo.github.io/animation-grid-reveal/">グリッドリビール</a></li><li><a href="https://torifo.github.io/animation-line-draw/">ライン描画</a></li><li><a href="https://torifo.github.io/animation-rect-ripple/">矩形リップル</a></li><li><a href="https://torifo.github.io/animation-iris-shutter/">アイリス遷移</a></li></ul></div>
+    <div class="row"><b>流体</b><ul><li><a href="https://torifo.github.io/animation-blob-morph/" aria-current="page">ブロブ変形</a></li><li><a href="https://torifo.github.io/animation-wave-parallax/">波のパララックス</a></li><li><a href="https://torifo.github.io/animation-liquid-cursor/">液体カーソル</a></li><li><a href="https://torifo.github.io/animation-fluid-mask/">流体マスク</a></li></ul></div>
+    <div class="row"><b>文字</b><ul><li><a href="https://torifo.github.io/animation-letter-split/">文字の組み上げ</a></li><li><a href="https://torifo.github.io/animation-scroll-type/">拡縮タイポ</a></li><li><a href="https://torifo.github.io/animation-text-shuffle/">文字シャッフル</a></li><li><a href="https://torifo.github.io/animation-page-swipe/">頁名スワイプ</a></li></ul></div>
+    <div class="row"><b>立体</b><ul><li><a href="https://torifo.github.io/animation-card-rotate/">カード回転</a></li><li><a href="https://torifo.github.io/animation-layered-parallax/">重なる層</a></li><li><a href="https://torifo.github.io/animation-tilt-card/">ティルト</a></li><li><a href="https://torifo.github.io/animation-camera-dive/">カメラ遷移</a></li></ul></div>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 
   <!-- ─── intro ─── -->
   <section class="intro">
-    <span class="kicker">SYNCH · conversational AI</span>
-    <h1>Voice that listens.<br/>Form that responds.</h1>
-    <p class="lead">SVG path を時間ノイズで連続変形させ、カーソル近接で形が膨らむ有機的なヒーロー。架空会話 AI <strong>SYNCH</strong> の listening / thinking / speaking という 3 状態を blob の形・色・速さで表現する実用例。</p>
+    <span class="kicker" lang="en">SYNCH · conversational AI</span>
+    <h1 lang="en">Voice that listens.<br/>Form that responds.</h1>
+    <p class="lead">SVG path を<wbr>時間ノイズで<wbr>連続変形させ、カーソルや<wbr>指で<wbr>触れた<wbr>方へ<wbr>膨らむ<wbr>有機的な<wbr>ヒーロー。架空会話 AI <strong>SYNCH</strong> の listening / thinking / speaking の 3 状態を、blob の<wbr>形・<wbr>色・<wbr>速さで<wbr>表現する。</p>
   </section>
 
   <!-- ─── The Reusable Component（multi-layer blob + SYNCH product UI） ─── -->
-  <section class="synch"
+  <section class="synch" lang="en"
            data-blob
            data-blob-points="12"
            data-blob-radius="120"
            data-blob-amp="22"
-           data-blob-cursor="38">
+           data-blob-cursor="56">
 
     <!-- SYNCH brand masthead -->
-    <header class="sy-masthead">
+    <div class="sy-masthead">
       <div class="sy-mark">
         <span class="sy-glyph" aria-hidden="true">
           <span class="sy-glyph-d"></span>
@@ -47,166 +67,152 @@
         <span class="sy-name">SYNCH</span>
         <span class="sy-ver">v2.4 · beta</span>
       </div>
-      <div class="sy-status" data-status>
+      <div class="sy-status">
         <span class="sy-dot" aria-hidden="true"></span>
-        <span class="sy-state" data-state-label>LISTENING</span>
+        <span class="sy-state" data-state-label>LISTENING · idle</span>
         <span class="sy-uptime">99.98% · 0.31s avg</span>
       </div>
-    </header>
+    </div>
 
     <!-- 黒ステージ -->
     <div class="sy-stage">
 
-      <!-- 左：blob -->
+      <!-- blob。d は JS が動く前の形、色は style.css の --blob-1〜3 -->
       <div class="sy-blobs" data-blob-host>
         <svg class="sy-blob sy-blob--outer" viewBox="-200 -200 400 400" aria-hidden="true">
           <defs>
-            <radialGradient id="g-outer" cx="40%" cy="40%" r="65%">
-              <stop offset="0%"   stop-color="#ff2d55" stop-opacity="1"/>
-              <stop offset="55%"  stop-color="#a833ff" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="#0066ff" stop-opacity=".7"/>
+            <radialGradient id="blob-outer" cx="40%" cy="40%" r="65%">
+              <stop offset="0"/><stop offset=".55"/><stop offset="1"/>
             </radialGradient>
-            <filter id="blur-outer" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="6"/>
-            </filter>
           </defs>
-          <path data-blob-path data-blob-role="outer" fill="url(#g-outer)" filter="url(#blur-outer)"/>
+          <path data-blob-path data-blob-role="outer" fill="url(#blob-outer)" d="M-112 16C-124-44-86-112-14-118S108-92 124-20 94 98 22 116-100 76-112 16Z"/>
         </svg>
 
         <svg class="sy-blob sy-blob--inner" viewBox="-200 -200 400 400" aria-hidden="true">
           <defs>
-            <radialGradient id="g-inner" cx="38%" cy="36%" r="70%">
-              <stop offset="0%"   stop-color="#ffffff" stop-opacity=".95"/>
-              <stop offset="30%"  stop-color="#ffeaef" stop-opacity=".85"/>
-              <stop offset="75%"  stop-color="#ff2d55" stop-opacity=".75"/>
-              <stop offset="100%" stop-color="#5e0040" stop-opacity=".4"/>
+            <radialGradient id="blob-inner" cx="38%" cy="36%" r="70%">
+              <stop offset="0"/><stop offset=".3"/><stop offset=".8"/>
             </radialGradient>
           </defs>
-          <path data-blob-path data-blob-role="inner" fill="url(#g-inner)"/>
+          <path data-blob-path data-blob-role="inner" fill="url(#blob-inner)" d="M-50 8C-56-22-38-50-6-52S50-38 56-8 40 44 10 52-44 36-50 8Z"/>
         </svg>
 
-        <!-- 状態ラベル（blob の中央） -->
-        <div class="sy-statepill" data-statepill>
-          <span class="sp-bar" aria-hidden="true"></span>
-          <span class="sp-text" data-statepill-text>idle</span>
+        <div class="sy-statepill" aria-hidden="true">
+          <span class="sp-bar"></span>
+          <span data-statepill-text>listening</span>
         </div>
       </div>
 
-      <!-- 右：text + CTA + metrics -->
+      <!-- text + CTA + metrics -->
       <div class="sy-text">
         <h2 class="sy-h">
           <em>The shape</em> of<br/>
           the answer<br/>
           before <em>the words</em>.
         </h2>
-        <p class="sy-lead">SYNCH は会話を「形」で返す。声が届くと blob が listening に。考え始めると thinking に乱れ、応答が紡がれる瞬間に speaking として外側へ広がる。インターフェースが「いまここで何が起きているか」を語り続ける。</p>
+        <p class="sy-lead" lang="ja">SYNCH は<wbr>会話を<wbr>「形」で<wbr>返す。声が<wbr>届くと blob が listening に。考え<wbr>始めると thinking に<wbr>乱れ、応答が<wbr>紡がれる<wbr>瞬間に speaking として<wbr>外側へ<wbr>広がる。インターフェースが<wbr>「いまここで<wbr>何が<wbr>起きているか」を<wbr>語り<wbr>続ける。</p>
 
         <div class="sy-cta">
-          <button class="cta cta--solid" type="button">TRY&nbsp;SYNCH <span class="cta-arrow">→</span></button>
-          <button class="cta" type="button">API DOCS</button>
+          <button class="cta cta--solid" type="button" data-chat-ask><span data-chat-ask-text>TRY SYNCH</span><span class="cta-arrow" aria-hidden="true">→</span></button>
+          <a class="cta" href="#api">API DOCS</a>
         </div>
 
         <ul class="sy-metrics">
           <li><strong>47</strong><span>languages</span></li>
           <li><strong>0.31<i>s</i></strong><span>avg response</span></li>
-          <li><strong>2.1<i>M</i></strong><span>conversations / day</span></li>
+          <li><strong>2.1<i>M</i></strong><span>conversations/day</span></li>
           <li><strong>99.98<i>%</i></strong><span>uptime · 30d</span></li>
         </ul>
       </div>
 
     </div>
 
-    <!-- 会話パネル（自動循環） -->
-    <section class="sy-chat" data-chat aria-label="example conversation">
-      <header class="sy-chat-head">
-        <span class="sy-chat-title">CONVERSATION · LIVE PREVIEW</span>
+    <!-- 会話パネル（自動で進む） -->
+    <section class="sy-chat" data-chat aria-label="Example conversation">
+      <div class="sy-chat-head">
+        <span><span class="sy-wide">CONVERSATION · </span>LIVE PREVIEW</span>
         <span class="sy-chat-meta">
           <span data-chat-counter>01 / 04</span>
           <span class="sy-chat-tick" aria-hidden="true"></span>
         </span>
-      </header>
-
-      <div class="sy-chat-body" data-chat-body>
-
-        <article class="turn is-active" data-turn="0">
-          <p class="msg msg--user"><span class="msg-who">YOU</span>What does inertia feel like?</p>
-          <p class="msg msg--ai"><span class="msg-who">SYNCH</span>Like resisting your past self. A train that hasn&rsquo;t decided to stop.</p>
-        </article>
-
-        <article class="turn" data-turn="1">
-          <p class="msg msg--user"><span class="msg-who">YOU</span>Translate &ldquo;忍耐&rdquo; into a metaphor.</p>
-          <p class="msg msg--ai"><span class="msg-who">SYNCH</span>A river smoothing its own bed. Becoming what it carves.</p>
-        </article>
-
-        <article class="turn" data-turn="2">
-          <p class="msg msg--user"><span class="msg-who">YOU</span>Why do birds line up on wires?</p>
-          <p class="msg msg--ai"><span class="msg-who">SYNCH</span>Heat. Predator angle. Sometimes &mdash; just opinion.</p>
-        </article>
-
-        <article class="turn" data-turn="3">
-          <p class="msg msg--user"><span class="msg-who">YOU</span>Compose a one-line poem.</p>
-          <p class="msg msg--ai"><span class="msg-who">SYNCH</span>The kettle remembers being water.</p>
-        </article>
-
-        <!-- typing indicator（thinking 中に表示） -->
-        <div class="sy-typing" data-typing>
-          <span class="ty-who">SYNCH</span>
-          <span class="ty-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="ty-label">is thinking…</span>
-        </div>
       </div>
 
-      <footer class="sy-chat-foot">
-        <span>auto-cycle · 6s</span>
-        <span data-chat-progress class="sy-chat-progress" aria-hidden="true"><i></i></span>
-        <button class="sy-chat-skip" type="button" data-chat-skip aria-label="skip to next">SKIP →</button>
-      </footer>
+      <div class="sy-chat-body">
+
+        <article class="turn is-active" data-turn>
+          <p class="msg msg--user"><span class="msg-who">YOU</span><span class="msg-text">What does inertia feel like?</span></p>
+          <p class="msg msg--ai"><span class="msg-who">SYNCH</span><span class="msg-text">Like resisting your past self. A train that hasn&rsquo;t decided to stop.</span></p>
+        </article>
+
+        <article class="turn" data-turn>
+          <p class="msg msg--user"><span class="msg-who">YOU</span><span class="msg-text">Translate &ldquo;<span lang="ja">忍耐</span>&rdquo; into a metaphor.</span></p>
+          <p class="msg msg--ai"><span class="msg-who">SYNCH</span><span class="msg-text">A river smoothing its own bed. Becoming what it carves.</span></p>
+        </article>
+
+        <article class="turn" data-turn>
+          <p class="msg msg--user"><span class="msg-who">YOU</span><span class="msg-text">Why do birds line up on wires?</span></p>
+          <p class="msg msg--ai"><span class="msg-who">SYNCH</span><span class="msg-text">Heat. Predator angle. Sometimes &mdash; just opinion.</span></p>
+        </article>
+
+        <article class="turn" data-turn>
+          <p class="msg msg--user"><span class="msg-who">YOU</span><span class="msg-text">Compose a one-line poem.</span></p>
+          <p class="msg msg--ai"><span class="msg-who">SYNCH</span><span class="msg-text">The kettle remembers being water.</span></p>
+        </article>
+      </div>
+
+      <div class="sy-chat-foot">
+        <button class="cta" type="button" data-chat-pause>PAUSE</button>
+        <span class="sy-chat-progress" data-chat-progress aria-hidden="true"><i></i></span>
+        <button class="cta" type="button" data-chat-skip aria-label="Skip to the next conversation">SKIP<span class="cta-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <p class="sy-sr" role="status" data-chat-status></p>
     </section>
 
     <!-- フッターメタ（SYNCH 規模感を最後に念押し） -->
-    <footer class="sy-foot">
+    <div class="sy-foot">
       <span>SYNCH AI — built in 2026 — trained on multilingual literary corpus</span>
-      <span>STATUS: <em data-foot-state>operational</em></span>
-    </footer>
+      <span>STATUS: <em>operational</em></span>
+    </div>
 
   </section>
 
   <!-- ─── Usage notes ─── -->
   <section class="notes">
     <div class="shou"><h2>使い方</h2><span class="no">— USAGE</span></div>
-    <p class="frame">↑ 想定：AI / 音声 / 音楽プロダクトのヒーロー、ロード中ステータス、空白時間のフィラー。形が変わり続けることそのものが「ここはまだ生きている」というシグナルになる場面で。</p>
+    <p class="frame">↑ 想定：AI / 音声 / 音楽プロダクトの<wbr>ヒーロー、ロード中ステータス、空白時間の<wbr>フィラー。形が<wbr>変わり<wbr>続けることそのものが<wbr>「ここはまだ<wbr>生きている」という<wbr>シグナルになる<wbr>場面で。</p>
 
     <div class="notes-grid">
       <div class="note">
         <span class="note-no">01</span>
         <h3>2 ファイルをコピー</h3>
-        <p><code>style.css</code> の <code>/* ─── COMPONENT ─── */</code> ブロックと、<code>script.js</code> の IIFE 全体を移植先へ。外部依存ゼロ。</p>
+        <p><code>style.css</code> の <code>COMPONENT</code> から <code>END&nbsp;COMPONENT</code> までと、<code>script.js</code> の<wbr>全体を<wbr>移植先へ。外部依存ゼロ。</p>
       </div>
       <div class="note">
         <span class="note-no">02</span>
         <h3>data-blob で宣言</h3>
-        <p>ルート要素に <code>data-blob</code>、内部の SVG <code>&lt;path&gt;</code> に <code>data-blob-path</code> を付ければ自動初期化。<code>data-blob-points</code>（制御点数）、<code>data-blob-radius</code>（基準半径）、<code>data-blob-amp</code>（揺らぎ振幅）、<code>data-blob-cursor</code>（カーソル影響半径）で調整。</p>
+        <p>ルート要素に <code>data-blob</code>、触れて<wbr>反応する<wbr>範囲に <code>data-blob-host</code>、内部の SVG <code>&lt;path&gt;</code> に <code>data-blob-path</code> を<wbr>付ければ<wbr>自動初期化。会話パネルは<wbr>無くても<wbr>動く。</p>
       </div>
-      <div class="note">
+      <div class="note" id="api">
         <span class="note-no">03</span>
         <h3>setState / beat API</h3>
-        <p><code>el._blob.setState('thinking')</code> / <code>('speaking')</code> / <code>('listening')</code> で挙動を切替。<code>el._blob.beat()</code> で一発の脈動を加える（外側への膨張 → 減衰）。</p>
+        <p><code>el._blob.setState('thinking')</code> / <code>('speaking')</code> / <code>('listening')</code> で<wbr>挙動を<wbr>切替。<code>beat()</code> で<wbr>一発の<wbr>脈動を<wbr>加え<wbr>（外側への<wbr>膨張 → 減衰）、<code>pause()</code> / <code>play()</code> で<wbr>止める・<wbr>動かす。</p>
       </div>
     </div>
 
     <h3 class="sub-h">CSS 変数 / データ属性</h3>
     <div class="vars">
-      <div class="var"><code>data-blob-points</code><span>制御点の数（多いほど滑らか）</span><em>12</em></div>
-      <div class="var"><code>data-blob-radius</code><span>blob の基準半径（viewBox 単位）</span><em>120</em></div>
-      <div class="var"><code>data-blob-amp</code><span>各点の最大変位（揺らぎ）</span><em>22</em></div>
-      <div class="var"><code>data-blob-cursor</code><span>カーソル近接で点が引き寄せられる強度</span><em>38</em></div>
+      <div class="var"><code>--blob-1 / 2 / 3</code><span>blob の<wbr>色（中心・<wbr>なかほど・<wbr>ふち）。状態ごとに<wbr>差し替えられる</span><em>#ff2d55 / #a833ff / #0066ff</em></div>
+      <div class="var"><code>data-blob-points</code><span>制御点の<wbr>数（少ないほど<wbr>角ばる）</span><em>12</em></div>
+      <div class="var"><code>data-blob-radius</code><span>blob の<wbr>基準半径（viewBox 単位）</span><em>120</em></div>
+      <div class="var"><code>data-blob-amp</code><span>各点の<wbr>最大変位（揺らぎ）</span><em>22</em></div>
+      <div class="var"><code>data-blob-cursor</code><span>カーソルや<wbr>指の<wbr>方へ<wbr>伸びる<wbr>長さ<wbr>（0 で<wbr>反応しない）</span><em>56</em></div>
     </div>
 
     <h3 class="sub-h">アクセシビリティ</h3>
     <ul class="a11y">
-      <li><code>prefers-reduced-motion: reduce</code> 時は連続変形を止め、静的な blob 形状にする（パルスのみ残す）。</li>
-      <li>会話パネルは <code>aria-live=&quot;polite&quot;</code> を将来追加可能だが、本デモは「装飾」扱いのため省略。</li>
-      <li>SKIP ボタンでユーザーが循環を能動操作可能。</li>
+      <li><code>prefers-reduced-motion: reduce</code> 時は<wbr>描き<wbr>続けず、静的な blob 形状を 1 枚だけ<wbr>描く。会話は<wbr>返事まで<wbr>見せ、ボタンを<wbr>押したときだけ<wbr>進める。</li>
+      <li>自動の<wbr>循環は<wbr>読み上げない。TRY SYNCH か SKIP を<wbr>押したときだけ、返事を 1 回読み上げる。</li>
+      <li>PAUSE で<wbr>動きをすべて<wbr>止められる。ボタンはどれも Tab で<wbr>届き、Enter / Space で<wbr>押せる。</li>
     </ul>
   </section>
 
@@ -214,7 +220,7 @@
 
 <footer>
   <span>© 2026 ANIMATION DESIGN STUDY</span>
-  <a href="../">← INDEX</a>
+  <a href="https://torifo.github.io/animation-wave-parallax/">次の習作：波のパララックス<span aria-hidden="true"> →</span></a>
 </footer>
 
 <script src="./script.js"></script>
